@@ -7,7 +7,7 @@ export default async (req) => {
   const r = await fetch("https://api.inferway.ai/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: "Bearer " + process.env.INFERWAY_API_KEY },
-    body: JSON.stringify({ model: "inferway/mimo-v2.6-flash", messages: [{ role: "system", content: REGRAS }, { role: "user", content: pergunta.slice(0, 500) }] })
+    body: JSON.stringify({ model: "z-ai/glm-5.3-flash", messages: [{ role: "system", content: REGRAS }, { role: "user", content: pergunta.slice(0, 500) }] })
   });
   if (!r.ok) return new Response("Erro da API: " + r.status, { status: 502 });
   const d = await r.json();
