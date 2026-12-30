@@ -12,7 +12,11 @@ export default async (req) => {
       messages: [{ role: "system", content: REGRAS }, { role: "user", content: pergunta.slice(0, 500) }]
     })
   });
-  if (!r.ok) return new Response("Erro da API: " + r.status, { status: 502 });
+  if (!r.ok) {
+    const erro = await r.text();
+    console.log(r.status, erro);
+    return Response.json({ texto: "Erro " + r.status + " da API: " + (erro.match(/"message":"([^"]{0,150})/)?.[1] || "sem detalhes") });
+  }
   const d = await r.json();
   return Response.json({ texto: (d.choices?.[0]?.message?.content || "").trim() || "Não consegui responder." });
 };
