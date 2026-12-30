@@ -24,7 +24,7 @@ jobs:
           npm install @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/filesystem@8 @capacitor/share@8 jszip@3.10.1
           cp node_modules/jszip/dist/jszip.min.js www/
           sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js#jszip.min.js#' www/index.html
-          echo '{"appId":"com.gmftexturas.animacoes","appName":"GMF Animacoes","webDir":"www"}' > capacitor.config.json
+          echo '{"appId":"com.gmftexturas.animacoes","appName":"Animation X","webDir":"www"}' > capacitor.config.json
           npx cap add android
           npx cap sync android
       - name: Compilar
