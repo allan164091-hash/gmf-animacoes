@@ -1,0 +1,38 @@
+name: Gerar APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Montar o projeto
+        run: |
+          mkdir -p app/www
+          cp index.html app/www/
+          cd app
+          npm init -y
+          npm install @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/filesystem@8 @capacitor/share@8 jszip@3.10.1
+          cp node_modules/jszip/dist/jszip.min.js www/
+          sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js#jszip.min.js#' www/index.html
+          echo '{"appId":"com.gmftexturas.animacoes","appName":"GMF Animacoes","webDir":"www"}' > capacitor.config.json
+          npx cap add android
+          npx cap sync android
+      - name: Compilar
+        run: |
+          cd app/android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gmf-animacoes-apk
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
